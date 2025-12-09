@@ -1,0 +1,327 @@
+/* ============================
+   Шрифты
+============================ */
+@font-face {
+    font-family: Helvetica;
+    src: url("./fonts/Helvetica.woff2") format("woff2");
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: Helvetica;
+    src: url("./fonts/Helvetica-Bold.woff2") format("woff2");
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: Helvetica;
+    src: url("./fonts/Helvetica-Light.woff2") format("woff2");
+    font-weight: 300;
+}
+
+/* ============================
+   Общие стили
+============================ */
+body {
+    font-family: "Helvetica", sans-serif;
+    background-color: #F0F0F0;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #666666;
+    font-size: 20px;
+}
+
+header {
+    text-align: center;
+    position: relative;
+    z-index: 1000;
+}
+
+#line {
+    height: 1.5px;
+    background-color: #999;
+}
+
+/* ============================
+   Навигация
+============================ */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    font-weight: bold;
+}
+
+.nav__link {
+    color: #999999;
+    font-size: 18px;
+    transition: font-size 0.3s;
+}
+
+.nav__link:hover {
+    font-size: 20px;
+    color: #000;
+}
+
+/* ============================
+   Профиль / текст и фото
+============================ */
+#Обомне {
+    font-size: 100px;
+    font-weight: 300;
+    text-align: center;
+}
+
+.profile-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.profile-text {
+    flex: 1;
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.profile-photo img {
+    width: 350px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* ============================
+   Карточки
+============================ */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+    justify-items: center;
+}
+
+.card {
+    cursor: pointer;
+}
+
+.card input {
+    display: none;
+}
+
+.card .content {
+    width: 300px;
+    height: 270px;
+    background-color: #fff;
+    border-radius: 14px;
+    border: 3px solid transparent;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: border-color 0.25s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card .content img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card .content h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.card input:checked + .content {
+    border-color: #3c3c3c;
+}
+
+/* ============================
+   Форма
+============================ */
+.form-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.form fieldset {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* ============================
+   Нижние кнопки
+============================ */
+.bottom-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 40px auto 0;
+    padding: 0 20px;
+}
+
+.bottom-buttons a:hover {
+    transform: scale(1.05);
+}
+
+/* ============================
+   Бургер-меню
+============================ */
+.burger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* ============================
+   Адаптивность
+============================ */
+@media (max-width: 1024px) {
+    .cards-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        justify-content: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .profile-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-photo img {
+        width: 80%;
+        max-width: 300px;
+    }
+
+    #навигация {
+        gap: 15px;
+        font-size: 16px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .burger {
+        display: block;
+        position: relative;
+        z-index: 1001;
+        margin: 10px;
+    }
+
+    nav.nav {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        background: #F0F0F0;
+        padding: 15px;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    nav.nav.open {
+        display: flex;
+    }
+}
+/* ============================
+   Секция проекта
+============================ */
+.project {
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+#linksite {
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 22px;
+    color: #333;
+    font-weight: bold;
+}
+
+.project-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.project-text {
+    flex: 1;
+    min-width: 280px;
+    font-size: 20px;
+    line-height: 30px;
+}
+
+/* Картинки проекта */
+.project-images {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-images img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+}
+
+/* Адаптив */
+@media (max-width: 700px) {
+    .project {
+        padding: 0 15px;
+    }
+
+    #linksite {
+        font-size: 20px;
+    }
+
+    .project-text {
+        font-size: 18px;
+    }
+}

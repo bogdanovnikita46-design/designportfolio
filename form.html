@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <!-- Бургер-кнопка -->
+        <button class="burger" id="burgerBtn">☰</button>
+
+        <!-- Навигация -->
+        <nav id="навигация" class="nav">
+            <div class="div__header">
+                <a href="index.html">Обо мне</a>
+            </div>
+            <div class="div__header">
+                <a class="nav__link" href="webdesign.html">Веб-дизайн</a>
+            </div>
+            <div class="div__header">
+                <a class="nav__link" href="form.html"
+                    style="font-size: 25px; color: #282828; text-decoration: none;">Оставить заявку</a>
+            </div>
+            <div class="div__header">
+                <a class="nav__link" href="Задание1.html">Задание 1</a>
+            </div>
+            <div class="div__header">
+                <a class="nav__link" href="Задание2.html">Задание 2</a>
+            </div>
+        </nav>
+
+        <div class="line" style="height:1.5px; background:#999;"></div>
+    </header>
+
+    <main class="form-wrapper">
+
+        <form action="https://www.ya.ru/search?" target="_blank" class="form">
+
+            <!-- Блок №1 — Личные данные -->
+            <fieldset class="block">
+                <legend>Ваши личные данные</legend>
+
+                <label>Введите ваше имя
+                    <input required type="text" name="name">
+                </label>
+
+                <label>Введите ваш номер телефона
+                    <input required type="tel" name="tel">
+                </label>
+
+                <label>Введите вашу почту
+                    <input required type="email" name="email">
+                </label>
+
+                <label>Введите ваш ник в Telegram (необязательно)
+                    <input type="text" value="@" name="nik">
+                </label>
+
+                <label>Введите дату заполнения формы
+                    <input required type="date" name="date">
+                </label>
+            </fieldset>
+
+            <!-- Блок №2 — Карточки -->
+            <h3 class="cards-title">Выберите услуги</h3>
+
+            <!-- ❗ ОСТАВИЛ ТОЛЬКО ОДИН КОНТЕЙНЕР -->
+            <div class="cards-container" id="cards_container"></div>
+
+            <!-- Сюда JS будет записывать выбранные карточки -->
+            <input type="hidden" name="selected_cards" id="selected_cards">
+
+            <!-- Блок №3 — Информация о заказе -->
+            <fieldset class="block">
+                <legend>Расскажите о вашем заказе</legend>
+
+                <label>Ваши пожелания:
+                    <textarea cols="30" rows="5" name="message"></textarea>
+                </label>
+
+                <label>Покажите референсы
+                    <input type="file" name="file">
+                </label>
+
+                <label>Как вы узнали обо мне?</label>
+
+                <label><input required type="radio" name="radio" value="friends"> Порекомендовали знакомые</label>
+                <label><input required type="radio" name="radio" value="soc.media"> Через соц. сети</label>
+                <label><input required type="radio" name="radio" value="site"> Просто нашёл сайт</label>
+            </fieldset>
+
+            <!-- Блок №4 — Кнопки -->
+            <div class="buttons">
+                <button type="submit">Отправить данные</button>
+                <button type="reset">Очистить форму</button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Скрипт для бургер-меню (оставляем только здесь!) -->
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navMenu = document.getElementById('навигация');
+
+        burgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+
+        navMenu.addEventListener('click', e => {
+            if (e.target.tagName === 'A') {
+                navMenu.classList.remove('open');
+            }
+        });
+    </script>
+
+    <!-- Скрипт карточек -->
+    <script src="services.js"></script>
+</body>
+
+</html>

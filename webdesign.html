@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-дизайн</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <!-- Бургер-кнопка -->
+        <button class="burger" id="burgerBtn">☰</button>
+
+        <!-- Навигация -->
+        <nav id="навигация" class="nav">
+            <div class="div__header">
+                <a href="index.html">Обо мне</a>
+            </div>
+            <!-- <div class="div__header">
+                <a class="nav__link" href="Артдирство.html">Артдирство</a>
+            </div> -->
+            <div class="div__header">
+                <a class="nav__link" href="webdesign.html"
+                    style="font-size: 25px; color: #282828; text-decoration: none;">Веб-дизайн</a>
+            </div>
+            <div class="div__header"><a class="nav__link" href="form.html">Оставить заявку</a></div>
+            <div class="div__header"><a class="nav__link" href="Задание1.html">Задание 1</a></div>
+            <div class="div__header"><a class="nav__link" href="Задание2.html">Задание 2</a></div>
+        </nav>
+
+        <div id="line" style="height:1.5px; background:#999;"></div>
+    </header>
+
+    <section class="project">
+
+    <a id="linksite" href="https://shortfilm-1.sandushnilas.space/" style="und">
+        <u>Ссылка на сайт для короткометражного фильма</u>
+    </a>
+
+    <div class="project-layout">
+
+        <div class="project-text">
+            <p>
+                Задача состояла в том, чтобы создать визуальную концепцию несуществующей компании,
+                которая была основой короткометражного фильма.
+            </p>
+
+            <p>
+                Клиенту нужен был логотип компании, постеры к фильму, дизайн стикеров и бейджей,
+                а также визуал сайта компании для кинофестиваля.
+            </p>
+
+            <p>
+                LIFEGRID — организация, которая продаёт услуги по улучшению качества жизни.
+                В логотип заложены мотивы спасения и скрытой тревожности — свобода или клетка?
+            </p>
+        </div>
+
+        <div class="project-images">
+            <img src="photos/poster1.png" alt="poster1">
+            <figcaption style="color: #9c9c9c;">постер 1</figcaption>
+            <img src="photos/poster2.png" alt="poster2">
+            <figcaption style="color: #9c9c9c;">постер 2</figcaption>
+        </div>
+    </div>
+
+</section>
+
+
+    <!-- Скрипт для бургер-меню -->
+    <script>
+        const burger = document.getElementById('burgerBtn');
+        const nav = document.getElementById('навигация');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('open');
+        });
+
+        nav.addEventListener('click', e => {
+            if (e.target.tagName === 'A') {
+                nav.classList.remove('open');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

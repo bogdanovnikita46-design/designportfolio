@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <button class="burger" id="burgerBtn">☰</button>
+
+        <nav id="навигация" class="nav">
+            <div class="div__header"><a href="index.html" style="font-size: 25px; color: #282828;">Обо мне</a></div>
+            <div class="div__header"><a class="nav__link" href="webdesign.html">Веб-дизайн</a></div>
+            <div class="div__header"><a class="nav__link" href="form.html">Оставить заявку</a></div>
+            <div class="div__header"><a class="nav__link" href="Задание1.html">Задание 1</a></div>
+            <div class="div__header"><a class="nav__link" href="Задание2.html">Задание 2</a></div>
+        </nav>
+
+        <div id="line" style="height: 1.5px; background-color:#999;"></div>
+    </header>
+
+    <!-- Секция "Обо мне" -->
+    <section class="profile">
+        <h1 id="Обомне">Обо мне</h1>
+
+        <div class="profile-content">
+
+            <div class="profile-text">
+                <li>Студент НИУ ВШЭ на программе Медиакоммуникации (учусь на бюджете)</li>
+                <br>
+                <li>Графический и веб-дизайнер</li>
+                <br>
+                <li>Владею навыками работы в следующих программах</li>
+                <ol>
+                    <li>Figma <a
+                            href="https://www.figma.com/files/team/1413959453335769440/recents-and-sharing?fuid=1400737137272689897">
+                            <img src="photos/figma.webp" style="width: 20px; height: 20px;"></a></li>
+                    <li>Photoshop <img src="photos/photoshop.png" style="width: 25px; height: 20px;"></li>
+                    <li>Tilda <img src="photos/tilda.png" style="width: 28px; height: 20px;"></li>
+                    <li>Ilustrator <img src="photos/illustrator.webp" style="width: 20px; height: 20px;"></li>
+                </ol>
+                <br>
+                <li>Умею генерировать фото и PNG-элементы...</li>
+                <br>
+                <li>Люблю креативить...</li>
+                <br>
+                <li>Отношусь к дизайну как к осознанному процессу...</li>
+            </div>
+
+            <div class="profile-photo">
+                <img src="photos/bird.png" alt="моя фотография">
+                <figcaption style="color: #9c9c9c;">я с вороной</figcaption>
+            </div>
+
+        </div>
+
+
+        <!-- Нижние кнопки -->
+        <div class="bottom-buttons">
+            <a class="якорь" href="#навигация">Вверх</a>
+            <a href="form.html">Связаться</a>
+        </div>
+
+        <script>
+            const burgerBtn = document.getElementById('burgerBtn');
+            const navMenu = document.getElementById('навигация');
+
+            burgerBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+            });
+
+            navMenu.addEventListener('click', e => {
+                if (e.target.tagName === 'A') {
+                    navMenu.classList.remove('open');
+                }
+            });
+        </script>
+
+        <script src="services.js"></script>
+
+</body>
+
+</html>
